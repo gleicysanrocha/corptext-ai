@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CorpText AI - Assistente de Escrita Corporativa</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header glass-panel">
+            <div class="logo">
+                <i class="ri-gemini-fill logo-icon"></i>
+                <h1>CorpText AI</h1>
+            </div>
+            <button id="settingsBtn" class="icon-btn" title="Configurações">
+                <i class="ri-settings-4-line"></i>
+            </button>
+        </header>
+
+        <main class="main-content">
+            <section class="editor-section">
+                <div class="panel glass-panel">
+                    <div class="panel-header">
+                        <h2><i class="ri-quill-pen-line"></i> Seu Rascunho</h2>
+                        <button id="clearBtn" class="text-btn"><i class="ri-delete-bin-line"></i> Limpar</button>
+                    </div>
+                    <textarea id="inputText" placeholder="Cole ou digite seu texto aqui. Ex: 'o relatorio ta pronto, te mando amanha cedo'"></textarea>
+                    <div class="word-count" id="inputCount">0 palavras</div>
+                </div>
+
+                <div class="actions-panel glass-panel">
+                    <h3>Como deseja transformar este texto?</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn primary" data-action="improve">
+                            <i class="ri-magic-line"></i> Melhorar Geral
+                        </button>
+                        <button class="action-btn" data-action="formal">
+                            <i class="ri-briefcase-line"></i> Mais Formal
+                        </button>
+                        <button class="action-btn" data-action="friendly">
+                            <i class="ri-user-smile-line"></i> Mais Amigável
+                        </button>
+                        <button class="action-btn" data-action="summarize">
+                            <i class="ri-file-reduce-line"></i> Resumir
+                        </button>
+                        <button class="action-btn" data-action="grammar">
+                            <i class="ri-spellcheck"></i> Corrigir Gramática
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel glass-panel">
+                    <div class="panel-header">
+                        <h2><i class="ri-check-double-line"></i> Resultado Profissional</h2>
+                        <button id="copyBtn" class="icon-btn" title="Copiar para área de transferência">
+                            <i class="ri-file-copy-line"></i> Copiar
+                        </button>
+                    </div>
+                    <div id="outputArea" class="output-area placeholder-state">
+                        <div class="empty-state">
+                            <i class="ri-sparkling-2-line"></i>
+                            <p>Seu texto aprimorado aparecerá aqui</p>
+                        </div>
+                    </div>
+                    <div id="loadingIndicator" class="loading-overlay hidden">
+                        <div class="spinner"></div>
+                        <p>Processando com IA...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>Configurações da API</h2>
+                <button id="closeModalBtn" class="icon-btn"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Para utilizar o CorpText AI, você precisa fornecer sua chave de API do Google Gemini.</p>
+                <div class="form-group">
+                    <label for="apiKeyInput">Gemini API Key</label>
+                    <div class="input-with-icon">
+                        <i class="ri-key-line"></i>
+                        <input type="password" id="apiKeyInput" placeholder="AIzaSy...">
+                        <button id="toggleVisibilityBtn" class="icon-btn" type="button"><i class="ri-eye-line"></i></button>
+                    </div>
+                    <small>Sua chave fica salva apenas no seu navegador e não é enviada para nossos servidores.</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettingsBtn" class="btn primary">Salvar Configurações</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <i class="ri-checkbox-circle-fill"></i>
+        <span id="toastMessage">Texto copiado!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
